@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="هم‌نگاه — ابزار خودشناسی و مقایسه شخصیت دونفره با حفظ حریم خصوصی، بدون نیاز به ثبت‌نام." />
+  <title>هم‌نگاه | تست شخصیت و مقایسه دونفره</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="بازگشت به صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <circle cx="11" cy="14" r="7.5" stroke="currentColor" stroke-width="2" />
+            <circle cx="17" cy="14" r="7.5" stroke="#6D4C7D" stroke-width="2" />
+          </svg>
+        </span>
+        <span class="brand-name">هم‌نگاه</span>
+      </button>
+      <div class="topbar-meta" id="topbarMeta">مقایسه دونفره و محرمانه</div>
+    </header>
+
+    <main id="appRoot" class="main-content">
+      <!-- Views rendered by app.js -->
+    </main>
+
+    <footer class="footer">
+      <p>
+        این پرسشنامه یک ابزار خودشناسی و گفت‌وگوی دونفره (بر پایه ۵ عامل بزرگ شخصیت و سبک ارتباطی) است؛
+        <strong>جایگزین تست بالینی MMPI یا تشخیص متخصص نیست</strong>.
+      </p>
+      <p class="footer-privacy">
+        تمام پاسخ‌ها فقط داخل لینک اختصاصی شما کدگذاری می‌شوند و روی هیچ سروری ذخیره نمی‌شوند.
+      </p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
