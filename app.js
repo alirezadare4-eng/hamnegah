@@ -231,7 +231,10 @@
   }
 
   function clearDraft() {
-    try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem('hamnegah_draft_v1');
+    } catch (e) { /* ignore */ }
   }
 
   function applyServerProfiles(data) {
@@ -1360,8 +1363,30 @@
     }
   });
 
-  loadLocalProfiles();
-  loadFromLocation();
+  function checkUrlReset() {
+    const search = window.location.search || '';
+    const hash = window.location.hash || '';
+    const wantsReset = /[?&]reset=1\b/.test(search) || hash === '#reset';
+    if (!wantsReset) return false;
+    state.profiles = { alireza: null, fatemeh: null };
+    state.activeProfileId = null;
+    state.answers = {};
+    state.currentIndex = 0;
+    try {
+      localStorage.removeItem(LOCAL_PROFILES_KEY);
+      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem('hamnegah_draft_v1');
+    } catch (e) { /* ignore */ }
+    history.replaceState(null, '', window.location.pathname);
+    state.view = 'home';
+    showToast('هر دو پروفایل ریست و خام شدند.');
+    return true;
+  }
+
+  if (!checkUrlReset()) {
+    loadLocalProfiles();
+    loadFromLocation();
+  }
   render();
   detectAndFetchServer();
 })();
